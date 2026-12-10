@@ -1,6 +1,8 @@
 /* ==========================================================================
-Leicon Notley & Leicon Electrical and Controls Enigeering
-Main Stylesheet
+Leicon Notley & Leicon Electrical and Controls Engineering
+Shared Stylesheet (styles.css) — common to both sites
+Brand colours switch on the <html> class: html.leiconnotley / html.lec
+Site-specific splash styles live in styles-Splash*.css (not in this file)
 ========================================================================== */
 
 /* ===== RESET & BASE ===== */
@@ -743,10 +745,34 @@ nav ul li a:hover,nav ul li a.active {
   filter: grayscale(100%) brightness(2) contrast(0.8);
 }
 
+/* ===== Service card "Learn more" link ===== */
+a.service-card {
+  display: flex;
+  flex-direction: column;
+}
+a.service-card p {
+  flex: 1;
+}
+.service-more {
+  margin-top: 16px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.service-more i {
+  transition: transform .3s ease;
+}
+a.service-card:hover .service-more i {
+  transform: translateX(4px);
+}
+
 
 /* ===== ABOUT SECTION ===== */
 #about {
-  background: var(--white);
+  background: var(--light-grey);
 }
 
 .about-grid {
@@ -1009,7 +1035,7 @@ nav ul li a:hover,nav ul li a.active {
 
 /* ===== SERVICES SECTION ===== */
 #services {
-  background: var(--white);
+  background: var(--light-grey);
 }
 
 .services-grid {
@@ -1106,7 +1132,7 @@ nav ul li a:hover,nav ul li a.active {
 }
 
 .service-panel-tag {
-  background: var(--light-grey);
+  background: var(--white);
   border: 1px solid #dce6ed;
   padding: 6px 14px;
   border-radius: 50px;
@@ -1115,10 +1141,14 @@ nav ul li a:hover,nav ul li a.active {
   color: var(--accent);
 }
 
+.service-panel-tag:hover {
+  background: rgba(255,255,255,.14);
+  border-color: rgba(0,119,182,.15);
+}
 
 /* ===== CLIENT LOGO CAROUSEL ===== */
 #clients {
-  background: var(--white);
+  background: var(--light-grey);
   color: var(--text);
   position: relative;
   overflow: hidden;
@@ -1147,12 +1177,12 @@ nav ul li a:hover,nav ul li a.active {
 
 .logo-carousel::before {
   left: 0;
-  background: linear-gradient(to right, var(--white), transparent);
+  background: linear-gradient(to right, var(--light-grey), transparent);
 }
 
 .logo-carousel::after {
   right: 0;
-  background: linear-gradient(to left, var(--white), transparent);
+  background: linear-gradient(to left, var(--light-grey), transparent);
 }
 
 .logo-track {
@@ -1190,12 +1220,8 @@ nav ul li a:hover,nav ul li a.active {
 
 
 /* ===== INFORMATION SECTION ===== */
-#engineering, #construction, #controls {
+#engineering, #construction, #controls, #fabrication, #switchboards {
   background: var(--light-grey);
-}
-
-#fabrication, #switchboards  {
-  background: var(--white);
 }
 
 .info-grid {
@@ -1303,7 +1329,7 @@ nav ul li a:hover,nav ul li a.active {
 
 /* ===== PROJECTS SECTION ===== */
 #projects {
-  background: var(--white);
+  background: var(--light-grey);
 }
 
 .filter-buttons {
@@ -3170,3 +3196,191 @@ No HTML changes required.
   
 }
 
+
+
+
+/* ==========================================================================
+   MULTIPAGE ADDITIONS (shared by both sites)
+   ========================================================================== */
+
+/* ----- No-JS fallback: show animated content if main.js does not run ----- */
+html:not(.js) .fade-in,
+html:not(.js) .fade-in-left,
+html:not(.js) .fade-in-right,
+html:not(.js) .hero-badge,
+html:not(.js) .hero-content h1,
+html:not(.js) .hero-content > p,
+html:not(.js) .hero-buttons .btn-primary,
+html:not(.js) .hero-buttons .btn-outline,
+html:not(.js) .hero-carousel-delay,
+html:not(.js) .hero-stats {
+  opacity: 1;
+  transform: none;
+}
+html:not(.js) .splash-screen { display: none; }
+html:not(.js) .vacancy-body[hidden] { display: block; }
+
+/* ----- Inner page hero banner ----- */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 150px 0 70px;
+  color: var(--white);
+}
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-top: 12px;
+}
+.page-hero .page-hero-lead {
+  font-size: 1.15rem;
+  opacity: .9;
+  max-width: 760px;
+  margin-top: 16px;
+}
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: .85rem;
+  list-style: none;
+  opacity: .85;
+}
+.breadcrumb li + li::before {
+  content: '/';
+  margin-right: 6px;
+  opacity: .6;
+}
+.breadcrumb a:hover { color: var(--light-blue); }
+.breadcrumb [aria-current="page"] { color: var(--light-blue); font-weight: 600; }
+
+/* ----- Section call-to-action button row (e.g. "View all projects") ----- */
+.section-cta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 48px;
+}
+.section-cta .btn-outline {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.section-cta .btn-outline:hover {
+  background: var(--accent);
+  color: var(--white);
+}
+
+/* ----- Call-to-action band (homepage) ----- */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  text-align: center;
+  padding: 90px 0;
+}
+.cta-band .container { position: relative; z-index: 1; }
+.cta-band h2 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.cta-band p {
+  font-size: 1.1rem;
+  opacity: .9;
+  max-width: 760px;
+  margin: 0 auto 32px;
+}
+.cta-band .cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ----- 404 page ----- */
+.page-404 {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  text-align: center;
+}
+.page-404 .container { position: relative; z-index: 1; }
+.page-404 .code {
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--light-blue);
+}
+.page-404 h1 { font-size: 2.2rem; margin: 16px 0; }
+.page-404 p { opacity: .9; margin-bottom: 32px; }
+.page-404 .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+/* ----- Former inline styles (moved from HTML) ----- */
+.info-media .info-image img {
+  height: 400px;
+  padding: 2px;
+  border-radius: var(--radius);
+}
+.info-media .info-image img.info-img-tall { height: 800px; }
+.delay-03 { transition-delay: .3s; }
+
+.careers-intro-image img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.policy-logo { display: flex; margin-top: 10px; }
+.policy-logo img { width: 80px; }
+
+.experience-badge .badge-standard {
+  font-size: 22px;
+  font-weight: bold;
+  color: #00B4D8;
+}
+
+.map-container iframe { border: 0; display: block; }
+
+.footer-logo { margin-bottom: 16px; }
+.footer-col p.footer-about { margin-bottom: 16px; }
+.footer-col p.footer-note { font-size: .85rem; opacity: .8; }
+.footer-col p.footer-cred { margin-top: 8px; font-size: .85rem; }
+
+.footer-contact li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.footer-contact li:first-child { align-items: flex-start; }
+.footer-contact li > i {
+  width: 16px;
+  color: var(--light-blue);
+}
+.footer-contact li:first-child > i { margin-top: 4px; }
+
+.footer-social { margin-top: 16px; }
+.footer-social a {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,.1);
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  transition: all .3s ease;
+}
+
+@media (max-width: 800px) {
+  .page-hero { padding: 120px 0 50px; }
+  .page-hero h1 { font-size: 2.2rem; }
+  .cta-band h2 { font-size: 1.8rem; }
+}
