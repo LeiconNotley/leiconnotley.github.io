@@ -2,5 +2,57 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://leiconnotley.com.au/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/about.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/hseq.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/services.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/engineering.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/fabrication.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/construction.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/projects.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/lec.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/careers.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://leiconnotley.com.au/contact.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
