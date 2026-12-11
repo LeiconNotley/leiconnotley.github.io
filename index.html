@@ -25,6 +25,17 @@
 
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/styles-SplashLeiconNotley.css">
+    <style>
+      /* Homepage feature service cards: image + focal point per card (this page only).
+         Images: Splash-Background = tank interior, -1 = wide clarifier, -2 = close-up launders.
+         Positions follow card order. */
+      .services-grid--feature > .service-card:nth-child(1) .svc-bg { background-image: url('images/hero/Splash-Background.jpg'); background-position: 61% 84%; } /* workers on tank floor */
+      .services-grid--feature > .service-card:nth-child(2) .svc-bg { background-image: url('images/hero/Splash-Background1.jpg'); background-position: 25% 92%; } /* curved concrete clarifier wall */
+      .services-grid--feature > .service-card:nth-child(3) .svc-bg { background-image: url('images/hero/Splash-Background1.jpg'); background-position: 92% 55%; } /* steel walkway + handrails */
+      .services-grid--feature > .service-card:nth-child(4) .svc-bg { background-image: url('images/hero/Splash-Background2.jpg'); background-position: 30% 72%; } /* launder channels */
+      .services-grid--feature > .service-card:nth-child(5) .svc-bg { background-image: url('images/hero/Splash-Background2.jpg'); background-position: 75% 42%; } /* green water + launders */
+      .services-grid--feature > .service-card:nth-child(6) .svc-bg { background-image: url('images/hero/Splash-Background.jpg'); background-position: 55% 5%; } /* beams against blue sky */
+    </style>
   <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico">
   <link rel="icon" type="image/png" href="images/favicon/favicon-96x96.png" sizes="96x96">
   <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg">
@@ -113,43 +124,67 @@
           <h2>Capabilities &amp; Services</h2>
           <p>Engineering, fabrication, construction and electrical, all in-house.</p>
         </div>
-        <div class="services-grid fade-in">
+        <div class="services-grid services-grid--feature fade-in">
           <a class="service-card fade-in" href="services.html">
-            <div class="service-icon"><i class="fas fa-clipboard-check"></i></div>
-            <h3>Project &amp; Construction Management</h3>
-            <p>Head contractor delivery with a single point of contact, from brownfield upgrades to new plant.</p>
-            <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
-          </a>
+              <div class="svc-bg" aria-hidden="true"></div>
+              <div class="svc-feature-body">
+                <h3>Project &amp; Construction Management</h3>
+                <div class="svc-feature-reveal"><div>
+                  <p>Head contractor delivery with a single point of contact, from brownfield upgrades to new plant.</p>
+                  <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
+                </div></div>
+              </div>
+            </a>
           <a class="service-card fade-in" href="services.html">
-            <div class="service-icon"><i class="fas fa-building"></i></div>
-            <h3>Civil &amp; Structural</h3>
-            <p>Structural erection, concrete, trenching and site services. Registered Builder BC 12995.</p>
-            <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
-          </a>
+              <div class="svc-bg" aria-hidden="true"></div>
+              <div class="svc-feature-body">
+                <h3>Civil &amp; Structural</h3>
+                <div class="svc-feature-reveal"><div>
+                  <p>Structural erection, concrete, trenching and site services. Registered Builder BC 12995.</p>
+                  <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
+                </div></div>
+              </div>
+            </a>
           <a class="service-card fade-in" href="fabrication.html">
-            <div class="service-icon"><i class="fas fa-industry"></i></div>
-            <h3>Mechanical, Piping &amp; Fabrication</h3>
-            <p>Process piping to AS 4041 and ASME IX, fabricated in our 8,000 m² Balcatta workshop.</p>
-            <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
-          </a>
+              <div class="svc-bg" aria-hidden="true"></div>
+              <div class="svc-feature-body">
+                <h3>Mechanical, Piping &amp; Fabrication</h3>
+                <div class="svc-feature-reveal"><div>
+                  <p>Process piping to AS 4041 and ASME IX, fabricated in our 8,000 m² Balcatta workshop.</p>
+                  <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
+                </div></div>
+              </div>
+            </a>
           <a class="service-card fade-in" href="services.html">
-            <div class="service-icon"><i class="fas fa-faucet-drip"></i></div>
-            <h3>Borefields, Pipelines &amp; Pumping</h3>
-            <p>Bores, pump stations and pipelines, from installation through to commissioning and handover.</p>
-            <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
-          </a>
+              <div class="svc-bg" aria-hidden="true"></div>
+              <div class="svc-feature-body">
+                <h3>Borefields, Pipelines &amp; Pumping</h3>
+                <div class="svc-feature-reveal"><div>
+                  <p>Bores, pump stations and pipelines, from installation through to commissioning and handover.</p>
+                  <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
+                </div></div>
+              </div>
+            </a>
           <a class="service-card fade-in" href="services.html">
-            <div class="service-icon"><i class="fas fa-water"></i></div>
-            <h3>Water &amp; Wastewater Treatment</h3>
-            <p>Membrane plants, dosing skids and packaged process systems, including live-plant upgrades.</p>
-            <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
-          </a>
+              <div class="svc-bg" aria-hidden="true"></div>
+              <div class="svc-feature-body">
+                <h3>Water &amp; Wastewater Treatment</h3>
+                <div class="svc-feature-reveal"><div>
+                  <p>Membrane plants, dosing skids and packaged process systems, including live-plant upgrades.</p>
+                  <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
+                </div></div>
+              </div>
+            </a>
           <a class="service-card fade-in" href="lec.html">
-            <div class="service-icon"><img class="service-card-logo" src="images/logo/Leicon-Electrical-Controls-Engneering-Logo.png" alt="LEC logo"></div>
-            <h3>Electrical, Switchboards &amp; Controls</h3>
-            <p>AS/NZS 61439 switchboards, PLC and SCADA through our subsidiary, LEC.</p>
-            <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
-          </a>
+              <div class="svc-bg" aria-hidden="true"></div>
+              <div class="svc-feature-body">
+                <h3>Electrical, Switchboards &amp; Controls</h3>
+                <div class="svc-feature-reveal"><div>
+                  <p>AS 61439 switchboards, PLC and SCADA through our subsidiary, LEC.</p>
+                  <span class="service-more">Learn more <i class="fas fa-arrow-right"></i></span>
+                </div></div>
+              </div>
+            </a>
         </div>
         <div class="section-cta fade-in">
           <a href="services.html" class="btn btn-outline"><i class="fas fa-arrow-right"></i> All Capabilities</a>
