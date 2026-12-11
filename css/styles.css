@@ -3407,7 +3407,7 @@ html:not(.js) .vacancy-body[hidden] { display: block; }
   --svc-h: 200px;
   --svc-ease: cubic-bezier(.2, .8, .2, 1);
   --svc-dur: .45s;                 /* expansion time (blue bar starts after this) */
-  --svc-grow: .5;                  /* sideways growth as a fraction of one column (1 = full column) */
+  --svc-grow: .35;                  /* sideways growth as a fraction of one column (1 = full column) */
   --svc-tint: linear-gradient(160deg, rgba(58, 80, 106, .72) 0%, rgba(24, 44, 72, .86) 100%);
   gap: var(--svc-gap);
   z-index: 2;                      /* expanded cards sit above the panels block below */
