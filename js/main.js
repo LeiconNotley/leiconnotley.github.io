@@ -584,3 +584,117 @@ document.documentElement.classList.add('js');
   var yearEl = document.getElementById('copyright-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
+
+
+/* ===== 10. EXPANDING SERVICE CARDS (.services-grid--expand) ===== */
+/* Mouse: opens after a short hover delay, closes on leave.
+   Touch: first tap opens; tap again (or elsewhere) closes; on link cards the second tap navigates.
+   Keyboard: opens on focus, closes on blur or Escape. */
+(function () {
+  'use strict';
+  var grid = document.querySelector('.services-grid--expand');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.service-card'));
+  if (!cards.length) return;
+
+  var OPEN_DELAY = 150;   // ms, stops cards flashing open as the mouse crosses the grid
+  var CLOSE_MS = 450;     // keep in step with --svc-dur in styles.css     // matches the CSS transition
+
+  // Measure how tall the open panel needs to be at its expanded width
+  var measurer = document.createElement('div');
+  measurer.className = 'svc-measure';
+  measurer.setAttribute('aria-hidden', 'true');
+  grid.appendChild(measurer);
+
+  function setOpenHeight(card) {
+    if (window.innerWidth <= 1024) return;          // single column: CSS uses height:auto
+    var panel = card.querySelector('.svc-panel');
+    if (!panel) return;
+    var styles = getComputedStyle(grid);
+    var grow = parseFloat(styles.getPropertyValue('--svc-grow')) || 0;
+    var gap = parseFloat(styles.getPropertyValue('--svc-gap')) || 0;
+    var w = card.offsetWidth + (card.offsetWidth + gap) * grow;
+    var h3 = panel.querySelector('h3');
+    var p = panel.querySelector('p');
+    measurer.style.width = w + 'px';
+    measurer.innerHTML = (h3 ? '<h3>' + h3.innerHTML + '</h3>' : '') + (p ? '<p>' + p.innerHTML + '</p>' : '');
+    card.style.setProperty('--svc-open-h', Math.ceil(measurer.offsetHeight + 8) + 'px');
+  }
+
+  window.addEventListener('resize', function () {
+    cards.forEach(function (c) { if (c.classList.contains('is-open')) setOpenHeight(c); });
+  });
+
+  function openCard(card) {
+    cards.forEach(function (c) { if (c !== card) closeCard(c); });
+    setOpenHeight(card);
+    clearTimeout(card._svcClose);
+    card.classList.remove('is-closing');
+    card.classList.add('is-open');
+  }
+
+  function closeCard(card) {
+    clearTimeout(card._svcOpen);
+    if (!card.classList.contains('is-open')) return;
+    card.classList.remove('is-open');
+    card.classList.add('is-closing');      // stays above neighbours while shrinking
+    clearTimeout(card._svcClose);
+    card._svcClose = setTimeout(function () { card.classList.remove('is-closing'); }, CLOSE_MS);
+  }
+
+  function isFocusVisible(el) {
+    try { return el.matches(':focus-visible'); } catch (e) { return true; }
+  }
+
+  cards.forEach(function (card) {
+    card.addEventListener('pointerdown', function (e) { card._svcPointer = e.pointerType; });
+
+    card.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(card._svcOpen);
+      card._svcOpen = setTimeout(function () { openCard(card); }, OPEN_DELAY);
+    });
+
+    card.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      closeCard(card);
+    });
+
+    card.addEventListener('click', function (e) {
+      var type = card._svcPointer;
+      card._svcPointer = '';
+      if (type === 'mouse' || type === 'keyboard') return;   // hover/focus already handled it
+      var isOpen = card.classList.contains('is-open');
+      if (!isOpen) {
+        e.preventDefault();                                   // first tap: open (don't follow link yet)
+        openCard(card);
+      } else if (card.tagName !== 'A') {
+        closeCard(card);
+      }
+    });
+
+    card.addEventListener('keydown', function (e) {
+      card._svcPointer = 'keyboard';
+      if (card.tagName !== 'A' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        if (card.classList.contains('is-open')) closeCard(card); else openCard(card);
+      }
+    });
+
+    card.addEventListener('focus', function () {
+      if (isFocusVisible(card)) openCard(card);
+    });
+
+    card.addEventListener('blur', function () { closeCard(card); });
+  });
+
+  // Tap outside the cards closes any open card
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    if (!e.target.closest('.services-grid--expand .service-card')) cards.forEach(closeCard);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') cards.forEach(closeCard);
+  });
+})();
